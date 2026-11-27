@@ -1,0 +1,743 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VONTA.STORE | Экипировка для ММА</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+        
+        body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif; background-color: #0a0a0a; color: #e5e5e5; line-height: 1.5; overflow-x: hidden; }
+        .container { width: 92%; max-width: 1200px; margin: 0 auto; }
+        
+        /* --- БАННЕР TELEGRAM --- */
+        .tg-banner { background: #22c55e; color: #0a0a0a; padding: 12px 0; text-align: center; font-weight: 600; font-size: 15px; position: relative; z-index: 101; }
+        .tg-banner a { color: #0a0a0a; text-decoration: underline; font-weight: 800; margin-left: 5px; transition: opacity 0.2s; cursor: pointer; }
+        .tg-banner a:hover { opacity: 0.7; }
+
+        /* --- ШАПКА --- */
+        header { background: rgba(10, 10, 10, 0.95); backdrop-filter: blur(10px); padding: 16px 0; position: sticky; top: 0; z-index: 100; border-bottom: 1px solid #1f1f1f; }
+        .header-content { display: flex; justify-content: space-between; align-items: center; gap: 20px; }
+        .logo-svg { height: 40px; width: auto; flex-shrink: 0; }
+        .header-actions { display: flex; align-items: center; gap: 20px; flex-grow: 1; justify-content: flex-end; }
+        
+        /* Поиск */
+        .search-box { display: flex; align-items: center; background: #141414; border: 1px solid #1f1f1f; border-radius: 10px; padding: 8px 16px; width: 300px; transition: border-color 0.2s; }
+        .search-box:focus-within { border-color: #22c55e; }
+        .search-box input { background: transparent; border: none; color: #fff; outline: none; width: 100%; font-size: 14px; }
+        .search-box input::placeholder { color: #737373; }
+        .search-box svg { width: 18px; height: 18px; stroke: #737373; margin-left: 10px; flex-shrink: 0; }
+
+        /* Иконки */
+        .icon-btn { background: none; border: none; cursor: pointer; display: flex; align-items: center; justify-content: center; position: relative; transition: transform 0.2s; padding: 5px; }
+        .icon-btn:hover { transform: scale(1.1); }
+        .icon-btn svg { width: 24px; height: 24px; stroke: #fff; fill: none; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+        
+        /* Бейджики (счетчики) */
+        .badge { position: absolute; top: 0px; right: 0px; background: #22c55e; color: #0a0a0a; font-size: 10px; font-weight: 800; min-width: 16px; height: 16px; padding: 0 4px; border-radius: 8px; display: flex; align-items: center; justify-content: center; border: 2px solid #0a0a0a; }
+        .badge:empty { display: none; }
+
+        /* --- СЛАЙДЕР --- */
+        .hero-slider { position: relative; height: 520px; overflow: hidden; border-radius: 0 0 24px 24px; margin-bottom: 48px; }
+        .slide { position: absolute; inset: 0; opacity: 0; transition: opacity 1s ease; background-size: cover; background-position: center; }
+        .slide.active { opacity: 1; }
+        .slide-overlay { position: absolute; inset: 0; background: linear-gradient(to right, rgba(10,10,10,0.92) 0%, rgba(10,10,10,0.6) 50%, rgba(10,10,10,0.3) 100%); display: flex; align-items: center; }
+        .hero-text { max-width: 560px; padding-left: 6%; }
+        .hero-text .tag { display: inline-block; background: rgba(34,197,94,0.15); color: #22c55e; font-size: 13px; font-weight: 600; letter-spacing: 1px; text-transform: uppercase; padding: 6px 16px; border-radius: 30px; border: 1px solid rgba(34,197,94,0.3); margin-bottom: 20px; }
+        .hero-text h1 { font-size: 52px; font-weight: 800; color: #ffffff; line-height: 1.15; margin-bottom: 16px; letter-spacing: -1px; }
+        .hero-text h1 span { color: #22c55e; }
+        .hero-text p { font-size: 17px; color: #a3a3a3; margin-bottom: 28px; line-height: 1.6; }
+        .btn-primary { display: inline-block; background: #22c55e; color: #0a0a0a; font-weight: 700; font-size: 15px; padding: 14px 32px; border-radius: 12px; text-decoration: none; transition: all 0.2s; border: none; cursor: pointer; }
+        .btn-primary:hover { background: #16a34a; transform: translateY(-1px); }
+        .slider-dots { position: absolute; bottom: 24px; left: 50%; transform: translateX(-50%); display: flex; gap: 10px; z-index: 10; }
+        .slider-dots button { width: 10px; height: 10px; border-radius: 50%; border: none; background: rgba(255,255,255,0.35); cursor: pointer; transition: all 0.3s; padding: 0; }
+        .slider-dots button.active { background: #22c55e; width: 28px; border-radius: 6px; }
+
+        /* --- КАТАЛОГ --- */
+        #catalog { scroll-margin-top: 80px; }
+        
+        .section-title { font-size: 28px; font-weight: 700; color: #ffffff; text-align: center; margin-bottom: 8px; }
+        .section-subtitle { text-align: center; color: #737373; font-size: 15px; margin-bottom: 24px; }
+        
+        /* Меню категорий */
+        .categories { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-bottom: 36px; }
+        .category-btn { background: #141414; border: 1px solid #1f1f1f; color: #a3a3a3; padding: 10px 20px; border-radius: 30px; cursor: pointer; transition: all 0.2s; font-size: 14px; font-weight: 500; }
+        .category-btn:hover { border-color: #333; color: #fff; }
+        .category-btn.active { background: #22c55e; border-color: #22c55e; color: #0a0a0a; font-weight: bold; }
+
+        .products { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 24px; margin-bottom: 64px; }
+        .product-card { background: #141414; border-radius: 16px; overflow: hidden; border: 1px solid #1f1f1f; transition: all 0.25s ease; display: flex; flex-direction: column; position: relative; cursor: pointer; }
+        .product-card:hover { border-color: #2a2a2a; transform: translateY(-4px); box-shadow: 0 12px 32px rgba(0,0,0,0.6); }
+        .product-img { width: 100%; height: 260px; object-fit: cover; background: #1a1a1a; }
+        .product-info { padding: 18px 18px 20px; display: flex; flex-direction: column; flex-grow: 1; }
+        .product-title { font-size: 16px; font-weight: 600; color: #f5f5f5; margin-bottom: 8px; }
+        .product-price { font-size: 20px; font-weight: 700; color: #22c55e; margin-bottom: 16px; }
+        
+        .add-to-cart { margin-top: auto; width: 100%; padding: 12px; background: transparent; color: #22c55e; border: 1.5px solid #22c55e; border-radius: 10px; font-weight: 600; font-size: 14px; cursor: pointer; transition: all 0.2s; text-transform: uppercase; letter-spacing: 0.5px; z-index: 2; }
+        .add-to-cart:hover { background: #22c55e; color: #0a0a0a; }
+
+        /* Кнопка избранного на карточке */
+        .fav-btn-card { position: absolute; top: 12px; right: 12px; background: rgba(0,0,0,0.6); border: none; border-radius: 50%; width: 36px; height: 36px; display: flex; align-items: center; justify-content: center; cursor: pointer; transition: all 0.2s; z-index: 2; }
+        .fav-btn-card:hover { background: rgba(0,0,0,0.9); }
+        .fav-btn-card svg { width: 20px; height: 20px; stroke: #fff; fill: none; stroke-width: 2; transition: all 0.2s; }
+        .fav-btn-card.active svg { fill: #ef4444; stroke: #ef4444; }
+
+        /* --- КОНТАКТЫ --- */
+        .contacts-section { text-align: center; margin-bottom: 64px; }
+        .contact-links { display: flex; justify-content: center; gap: 20px; flex-wrap: wrap; margin-top: 20px; }
+        .contact-btn { display: flex; align-items: center; justify-content: center; gap: 10px; padding: 16px 32px; border-radius: 12px; text-decoration: none; font-weight: 600; font-size: 16px; color: #fff; transition: all 0.2s; border: none; cursor: pointer; }
+        .contact-btn:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(0,0,0,0.4); }
+        .contact-btn.tg { background: #229ED9; }
+        .contact-btn.max { background: #7B2FBE; }
+        .contact-btn svg { width: 24px; height: 24px; fill: currentColor; }
+
+        /* --- МОДАЛЬНЫЕ ОКНА --- */
+        .modal { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.85); backdrop-filter: blur(4px); z-index: 1000; justify-content: center; align-items: center; padding: 20px; }
+        .modal-content { background: #141414; border: 1px solid #1f1f1f; border-radius: 20px; padding: 24px; width: 100%; max-width: 480px; max-height: 90vh; overflow-y: auto; position: relative; }
+        .modal-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; }
+        .modal-header h2 { font-size: 22px; font-weight: 700; color: #ffffff; }
+        .close { font-size: 28px; cursor: pointer; color: #737373; line-height: 1; transition: color 0.2s; background: none; border: none; padding: 0 5px; }
+        .close:hover { color: #ffffff; }
+
+        /* Списки (корзина/избранное) */
+        .list-item { display: flex; justify-content: space-between; align-items: center; padding: 14px 0; border-bottom: 1px solid #1f1f1f; }
+        .list-item strong { color: #f5f5f5; font-size: 15px; }
+        .list-item .item-meta { font-size: 13px; color: #737373; margin-top: 4px; }
+        .list-item button { background: none; border: none; color: #ef4444; cursor: pointer; font-size: 13px; font-weight: 600; transition: color 0.2s; }
+        .list-item button:hover { color: #dc2626; }
+        .cart-total { text-align: right; font-size: 22px; font-weight: 700; color: #ffffff; margin-top: 20px; padding-top: 16px; border-top: 1px solid #1f1f1f; }
+        
+        .checkout-buttons { display: flex; gap: 12px; margin-top: 20px; }
+        .checkout-btn { flex: 1; padding: 14px; border: none; border-radius: 12px; font-size: 14px; font-weight: 600; cursor: pointer; transition: all 0.2s; color: #ffffff; }
+        .checkout-btn.tg { background: #229ED9; }
+        .checkout-btn.max { background: #7B2FBE; }
+        .checkout-btn:hover { opacity: 0.85; transform: translateY(-1px); }
+
+        .empty-state { color: #737373; text-align: center; padding: 30px 0; font-size: 15px; }
+
+        /* --- СТРАНИЦА ТОВАРА (МОДАЛКА) --- */
+        #productModal .modal-content { max-width: 800px; padding: 0; overflow-y: auto; display: flex; flex-direction: column; max-height: 90vh; }
+        @media (min-width: 768px) { #productModal .modal-content { flex-direction: row; overflow: hidden; } }
+        
+        .product-modal-img { width: 100%; height: 300px; object-fit: cover; background: #1a1a1a; }
+        @media (min-width: 768px) { .product-modal-img { width: 50%; height: auto; min-height: 400px; } }
+        
+        .product-modal-info { padding: 30px; display: flex; flex-direction: column; flex: 1; position: relative; max-height: 85vh; overflow-y: auto; }
+        .product-modal-info h2 { font-size: 24px; color: #fff; margin-bottom: 10px; padding-right: 20px; }
+        .product-modal-price { font-size: 28px; font-weight: 800; color: #22c55e; margin-bottom: 20px; }
+        .product-modal-desc { font-size: 15px; color: #a3a3a3; line-height: 1.6; margin-bottom: 20px; white-space: pre-line; }
+        
+        .size-selector { margin-bottom: 24px; }
+        .size-selector span { display: block; font-size: 14px; color: #737373; margin-bottom: 8px; }
+        .sizes { display: flex; gap: 10px; flex-wrap: wrap; }
+        .size-btn { background: transparent; border: 1px solid #333; color: #e5e5e5; padding: 8px 16px; border-radius: 8px; cursor: pointer; transition: all 0.2s; font-size: 14px; }
+        .size-btn:hover { border-color: #555; }
+        .size-btn.active { background: #22c55e; border-color: #22c55e; color: #0a0a0a; font-weight: bold; }
+        
+        .product-modal-actions { margin-top: auto; display: flex; gap: 12px; }
+        .product-modal-actions .add-to-cart { margin-top: 0; flex: 1; padding: 14px; font-size: 16px; }
+
+        /* --- УВЕДОМЛЕНИЕ (TOAST) --- */
+        .toast {
+            position: fixed;
+            bottom: -100px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: #141414;
+            color: #ffffff;
+            border: 1px solid #22c55e;
+            padding: 16px 24px;
+            border-radius: 12px;
+            font-weight: 600;
+            font-size: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.8);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            z-index: 99999;
+            transition: all 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+            opacity: 0;
+            pointer-events: none;
+        }
+        .toast.show {
+            bottom: 30px;
+            opacity: 1;
+        }
+        .toast svg { width: 24px; height: 24px; stroke: #22c55e; stroke-width: 3; flex-shrink: 0; }
+        @media (max-width: 768px) {
+            .toast { width: 90%; justify-content: center; }
+        }
+
+        /* Подвал */
+        footer { background: #0a0a0a; border-top: 1px solid #1f1f1f; text-align: center; padding: 36px 0; color: #737373; font-size: 14px; }
+        footer p { margin-bottom: 6px; }
+        footer .accent { color: #22c55e; font-weight: 600; }
+
+        /* Адаптив */
+        @media (max-width: 900px) { .search-box { width: 200px; } }
+        @media (max-width: 768px) {
+            .header-content { flex-wrap: wrap; justify-content: center; }
+            .header-actions { width: 100%; justify-content: space-between; margin-top: 15px; }
+            .search-box { width: 100%; }
+            .hero-slider { height: 420px; }
+            .hero-text h1 { font-size: 34px; }
+            .hero-text p { font-size: 15px; }
+            .hero-text { padding-left: 5%; padding-right: 5%; }
+            .contact-links { flex-direction: column; }
+            .categories { gap: 8px; }
+            .category-btn { padding: 8px 14px; font-size: 13px; }
+            .tg-banner { font-size: 13px; padding: 10px 15px; }
+        }
+    </style>
+</head>
+<body>
+    <!-- ОБНОВЛЕННЫЙ БАННЕР TELEGRAM -->
+    <div class="tg-banner">
+        🚀 Актуальные продажи и новинки теперь в нашем Telegram-канале! 
+        <a href="javascript:void(0)" onclick="window.open('https://t.me/vontastore', '_blank')">Перейти в VONTA.STORE</a>
+    </div>
+
+    <header>
+        <div class="container header-content">
+            <a href="#" aria-label="VONTA.STORE">
+                <svg class="logo-svg" viewBox="0 0 360 60" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <text x="0" y="42" font-family="Arial Black, Impact, sans-serif" font-size="40" font-weight="900" letter-spacing="1">
+                        <tspan fill="#ffffff">VONTA</tspan><tspan fill="#22c55e">.STORE</tspan>
+                    </text>
+                    <rect x="0" y="50" width="358" height="3" rx="1.5" fill="#22c55e" opacity="0.6"/>
+                </svg>
+            </a>
+
+            <div class="header-actions">
+                <div class="search-box">
+                    <input type="text" id="searchInput" placeholder="Поиск..." oninput="filterProducts()">
+                    <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+                </div>
+
+                <button class="icon-btn" onclick="openModal('favModal')">
+                    <svg viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>
+                    <span class="badge" id="favCount"></span>
+                </button>
+
+                <button class="icon-btn" onclick="openModal('cartModal')">
+                    <svg viewBox="0 0 24 24"><circle cx="9" cy="21" r="1"></circle><circle cx="20" cy="21" r="1"></circle><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path></svg>
+                    <span class="badge" id="cartCount"></span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <section class="hero-slider">
+        <div class="slide active" style="background-image: url('https://allfight.ru/upload/resize_cache/iblock/115/630_630_0/115fc8fdf417f88706fb486db94f0c97.jpg');"></div>
+        <div class="slide" style="background-image: url('https://ss.sport-express.ru/userfiles/materials/201/2018621/volga.jpg');"></div>
+        <div class="slide" style="background-image: url('https://images.unsplash.com/photo-1549719386-74dfcbf7dbed?w=1600&q=80');"></div>
+        <div class="slide" style="background-image: url('https://img.championat.com/-wggL6oyBUtNM6L2wpA9AJP-8nf8rIPV2HY7lzQWWj0/p(w:732/h:488)/news/big/h/p/dzhervonta-devis-arestovan_1672223912529132105.jpg');"></div>
+
+        <div class="slide-overlay">
+            <div class="hero-text">
+                <div class="tag">VONTA.STORE · Экипировка для ММА</div>
+                <h1>Экипировка для <span>настоящих бойцов</span></h1>
+                <p>Рашгарды, футболки и перчатки. Качество, проверенное в бою. Для тех, кто выходит на клетку.</p>
+                <a href="#catalog" class="btn-primary" onclick="document.getElementById('catalog').scrollIntoView({behavior: 'smooth'}); return false;">Смотреть каталог</a>
+            </div>
+        </div>
+        <div class="slider-dots" id="dots">
+            <button class="active" onclick="goToSlide(0)"></button>
+            <button onclick="goToSlide(1)"></button>
+            <button onclick="goToSlide(2)"></button>
+            <button onclick="goToSlide(3)"></button>
+        </div>
+    </section>
+
+    <section id="catalog" class="container">
+        <h2 class="section-title">Каталог VONTA.STORE</h2>
+        <p class="section-subtitle">Всё, что нужно для тренировок и боёв</p>
+        
+        <div class="categories" id="categoryList"></div>
+        <div class="products" id="productList"></div>
+    </section>
+
+    <section id="contacts" class="container contacts-section">
+        <h2 class="section-title">Контакты</h2>
+        <p class="section-subtitle">Свяжитесь с нами для консультации или заказа</p>
+        <div class="contact-links">
+            <!-- ОБНОВЛЕННАЯ ССЫЛКА НА ТЕЛЕГРАМ -->
+            <a href="javascript:void(0)" onclick="window.open('https://t.me/yungVONTA', '_blank')" class="contact-btn tg">
+                <svg viewBox="0 0 24 24"><path d="M12 0C5.373 0 0 5.373 0 12s5.373 12 12 12 12-5.373 12-12S18.627 0 12 0zm5.894 8.221l-1.97 9.28c-.145.658-.537.818-1.084.508l-3-2.21-1.446 1.394c-.16.16-.295.295-.605.295l.213-3.053 5.56-5.023c.242-.213-.054-.333-.373-.12L8.22 13.91l-3.13-.976c-.68-.213-.693-.68.143-.983l12.064-4.65c.564-.202 1.058.137.88.92z"/></svg>
+                @yungVONTA
+            </a>
+            <a href="javascript:void(0)" onclick="window.open('https://max.ru/79181491828', '_blank')" class="contact-btn max">
+                <svg viewBox="0 0 24 24"><path d="M20 2H4c-1.1 0-2 .9-2 2v18l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm-2 12H6v-2h12v2zm0-3H6V9h12v2zm0-3H6V6h12v2z"/></svg>
+                +7 (918) 149-18-28
+            </a>
+        </div>
+    </section>
+
+    <div class="modal" id="cartModal" onclick="closeModalOnBg(event, 'cartModal')">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Ваша корзина</h2>
+                <button class="close" onclick="closeModal('cartModal')">&times;</button>
+            </div>
+            <div id="cartItems"></div>
+            <div class="cart-total" id="cartTotal">Итого: 0 ₽</div>
+            <div class="checkout-buttons">
+                <button class="checkout-btn tg" onclick="checkoutTelegram()">Заказать в Telegram</button>
+                <button class="checkout-btn max" onclick="checkoutMax()">Заказать в Max</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal" id="favModal" onclick="closeModalOnBg(event, 'favModal')">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Избранное</h2>
+                <button class="close" onclick="closeModal('favModal')">&times;</button>
+            </div>
+            <div id="favItems"></div>
+        </div>
+    </div>
+
+    <div class="modal" id="productModal" onclick="closeModalOnBg(event, 'productModal')">
+        <div class="modal-content" id="productModalContent"></div>
+    </div>
+
+    <div class="toast" id="toast" style="z-index: 99999;">
+        <svg viewBox="0 0 24 24" fill="none"><path d="M20 6L9 17L4 12" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <span id="toastText">Товар добавлен в корзину!</span>
+    </div>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2023 <span class="accent">VONTA.STORE</span>. Все права защищены.</p>
+            <p>Доставка по всей России.</p>
+        </div>
+    </footer>
+
+    <script>
+        const safeStorage = {
+            getItem: function(key) { try { return localStorage.getItem(key); } catch(e) { return null; } },
+            setItem: function(key, value) { try { localStorage.setItem(key, value); } catch(e) {} }
+        };
+
+        let currentSelectedSize = '';
+
+        try {
+            const categoriesList = ["Все", "Рашгарды ММА", "Перчатки", "Боксерки", "Шорты", "Футболки", "Щитки", "Бинты", "Скакалки"];
+            let currentCategory = "Все";
+
+            const products = [
+                { 
+                    id: 12, 
+                    name: "Скакалка EMCHICK", 
+                    price: 350, 
+                    category: "Скакалки", 
+                    image: "https://basket-12.wbbasket.ru/vol1745/part174500/174500216/images/big/9.webp?picsUpdate=2", 
+                    desc: "Характеристики:\nДлина скакалки: 320 см\nДлина троса: 259 см\nДиаметр троса: 4 мм\nДлина ручки: 12,5 см\n\nСпортивная скакалка EMCHICK 320см глубокого черного цвета — это идеальный инвентарь для тренировок в различных видах спорта, таких как велоспорт, бокс и футбол, который поможет вам сжигать жир и улучшать общую физическую форму. Наша скакалка - яркая, привлекательная и регулируемая по длине, что делает ее подходящей для разных видов активности. Она подарит вам возможность наслаждаться тренировкой и достигать ваших целей по фитнесу. Это также отличный подарок для детей, которые хотят активно проводить время и заботиться о своем здоровье. Прыгалка является универсальным аксессуаром для спорта и фитнеса, подходит для тренировок в домашних условиях, в тренажерном зале или на открытом воздухе. Гимнастическая скакалка регулируемая по длине, подходящая как для детей, так и для взрослых. Это прекрасный выбор для женщин и мужчин, которые стремятся к активному образу жизни. Занятия скоростной скакалкой - отличный способ сжигания калорий и укрепления мышц. За 30 минут интенсивных прыжков вы можете сжечь примерно 300-500 калорий, что делает эту тренировку эффективной и поддержит хорошую физическую форму. Трос из поливинилхлорида и рукоятки из полипропилена.", 
+                    sizes: ["Стандарт"] 
+                },
+                
+                { 
+                    id: 13, 
+                    name: "Бинты Ring Time", 
+                    price: 750, 
+                    category: "Бинты", 
+                    image: "https://rst-basket-cdn-10.geobasket.ru/vol1570/part157026/157026644/images/big/1.webp?picsUpdate=0", 
+                    desc: "Бинты 4.5 метра от Ring Time – надёжность от российских мастеров спорта. Это боксерские бинты для бокса, ММА, кикбоксинга и тайского бокса. Длина 4,5 метра обеспечивает плотную намотку, полностью защищая кисть. Изготовлены из эластичного хлопка, оснащены липучками и петлёй для большого пальца. Материал дышит, с антибактериальной пропиткой, не скользит по коже, давая надёжную защиту запястья. Подходят для тренировок, спаррингов и работы на мешке. Идеальны для взрослых и спортсменов с большими руками. Российское качество. Заказывайте!", 
+                    sizes: ["4,5м"] 
+                },
+
+                { 
+                    id: 14, 
+                    name: "Nike Machomai 3", 
+                    price: 3800, 
+                    category: "Боксерки", 
+                    image: "https://rst-basket-cdn-09.geobasket.ru/vol5730/part573015/573015623/images/big/1.webp?picsUpdate=1", 
+                    desc: "Ищете идеальные боксерки для бокса и самбо для мальчика? Обратите внимание на боксерскую обувь Найк! Боксерки nike machomai 3 спортивные созданы для профессионалов и любителей, обеспечивая максимальный комфорт и поддержку во время тренировок и соревнований.\n\nМужские и детские боксерки Nike Мачомай 3 предлагают легкий и дышащий материал FlyKnit, который обеспечивает отличную вентиляцию, позволяя вашим ногам оставаться сухими даже в самых напряженных условиях. Специальная подошва борцовок гарантирует надежное сцепление с матом, что критически важно для успешного выполнения приемов.\n\nСамыми популярными цветами данного вида боксерских machomai 2 кроссовок являются черный. \nОсновные отличия кроссовок для бокса Nike Machomai это - высокое качество, современные борцовки производятся из натуральных и синтетических материалов, которые отличаются повышенной надежностью и прочностью. \n\nИдеальны для спортсменов любого уровня – от начинающих до титулованных борцов. Сделай ставку на уверенность, стабильность и контроль.\nДоступны в различных цветах и размерах – подберите свой идеальный вариант прямо сейчас!", 
+                    sizes: ["31", "32", "33", "34", "35", "36", "37", "38", "39", "40", "41", "44", "45"] 
+                },
+
+                { 
+                    id: 15, 
+                    name: "Щитки RDX IMAF", 
+                    price: 1800, 
+                    category: "Щитки", 
+                    image: "https://rst-basket-cdn-11.geobasket.ru/vol9700/part970051/970051255/images/big/1.webp?picsUpdate=0", 
+                    desc: "Эргономичная защита голени и стопы RDX IMAF — это оптимальное сочетание надежности, легкости и комфорта. \nВнешний слой из фирменной кожи Maya Hide устойчив к разрывам и износу даже при интенсивных тренировках и спаррингах.\n\nУдаропоглощающая вставка из пены EVA и гель Shell Shock эффективно распределяют силу удара, защищая кость голени и подъем стопы. Широкие ремни Velcro обеспечивают плотную посадку и исключают смещение экипировки во время боя.\n\nЩитки / защита голени и стопы RDX — это высокоэффективная защита для спортсменов, занимающихся боевыми искусствами. Накладки на голень и стопы предназначены для обеспечения максимальной безопасности во время тренировок и соревнований, защищая голени и стопы от ударов. Спортивные щитки изготовлены из прочного материала пакистанского производства. Эргономичный дизайн и прочные материалы гарантируют долгий срок службы и комфорт при использовании.\n\nНадежная защита голени и стоп. Защита ног мма подходит для тренировок по единоборствам и кикбоксингу. Экипировка для кикбоксинга идеально подходят для бойцов, которым важны комфорт и безопасность во время интенсивных тренировок и соревнований.\n\nЭто не только элемент экипировки, защищающий от получения травм во время боя или тренировки, но и стильный аксессуар для практикующих единоборства. Щитки предназначены для защиты ног при занятии различными видами единоборств, такими как каратэ, бокс, кикбоксинг, тайского бокса, тхэквондо, самбо и другие. Самое время обновить экипировку для занятий спортом! Эти щитки - отличный выбор для всех поклонников единоборств!\n\nАнатомическая форма накладок позволяет свободно двигаться, не ограничивая мобильность. Дизайн с контрастными вставками придает уверенности и спортивного стиля.", 
+                    sizes: ["XS", "XL"] 
+                },
+
+                { 
+                    id: 16, 
+                    name: "Футы для мма Green Hill СОЮЗ ММА", 
+                    price: 3600, 
+                    category: "Щитки", 
+                    image: "https://basket-47.wbbasket.ru/vol14744/part1474418/1474418050/images/big/2.webp?picsUpdate=0", 
+                    desc: "Защита голени и стопы Green Hill — практичная спортивная экипировка для тренировок и соревнований по единоборствам. Щитки помогают защитить голень и стопу от ударов, снижая риск получения ушибов во время спаррингов и отработки ударной техники.\n\nАнатомическая форма обеспечивает удобную посадку на ноге и не сковывает движения спортсмена. Прочные материалы рассчитаны на регулярные интенсивные тренировки, а надежная фиксация помогает удерживать защиту на месте во время активных перемещений и выполнения ударов.\n\nЗащита для ног подходит для тхэквондо, кикбоксинга и других ударных единоборств. Может использоваться начинающими и опытными спортсменами для тренировок, спаррингов и соревнований.\n\nЩитки Green Hill сочетают защиту, комфорт и свободу движений, необходимые спортсмену во время занятий.", 
+                    sizes: ["S", "M", "XL"] 
+                },
+
+                { 
+                    id: 17, 
+                    name: "EVERLAST (Белая)", 
+                    price: 1200, 
+                    category: "Футболки", 
+                    image: "https://rst-basket-cdn-12.geobasket.ru/vol4924/part492497/492497246/images/big/1.webp?picsUpdate=0", 
+                    desc: "Футболка белая с принтом EVERLAST от магазина VONTA.STORE — оверсайз одежда для тех, кто в ринге и на блоке. Сшита из 100% хлопка — невесомая, дышит, с вышивкой на груди. У нас представлена большая размерная сетка — для любого роста и фигуры, от подростков до взрослых. Парни берут футболку мужскую MMA и футболку UFC за силу, девушки — футболку женскую и футболку фитнес за стиль. Майка ЭВЕРЛАСТ, тишка или футболка с вышивкой — для зала, улиц и летних движей.", 
+                    sizes: ["XS", "S", "M", "L", "XL", "XXL", "3XL"] 
+                },
+
+                { 
+                    id: 18, 
+                    name: "EVERLAST (Черная)", 
+                    price: 1200, 
+                    category: "Футболки", 
+                    image: "https://rst-basket-cdn-05.geobasket.ru/vol4896/part489687/489687009/images/big/1.webp?picsUpdate=0", 
+                    desc: "Черная футболка с принтом EVERLAST от магазина VONTA.STORE — оверсайз одежда для тех, кто в ринге и на блоке. Сшита из 100% хлопка — невесомая, дышит, с вышивкой на груди. У нас представлена большая размерная сетка — для любого роста и фигуры, от подростков до взрослых. Парни берут футболку мужскую MMA и футболку UFC за силу, девушки — футболку женскую и футболку фитнес за стиль. Майка Эверласт, тишка или футболка с вышивкой — для зала, улиц и летних движей.", 
+                    sizes: ["XS", "S", "M", "L", "XL", "XXL", "3XL"] 
+                },
+
+                { 
+                    id: 19, 
+                    name: "Шорты MANTO", 
+                    price: 2200, 
+                    category: "Шорты", 
+                    image: "https://rst-basket-cdn-12.geobasket.ru/vol5378/part537874/537874566/images/big/1.webp?picsUpdate=0", 
+                    desc: "Базовые шорты спортивные для ММА (mma) - это выбор для всех любителей активного образа жизни! Перед заказом просим Вас ориентироваться на второе фото с размерами! Отличный подарок на 14 и 23 февраля любимому мужчине, парню!\n\nНаша коллекция 2024 предлагает разнообразие стилей и больших размеров, чтобы каждый мог найти экипировку, отвечающую их потребностям и вкусу. Представленные в нашем ассортименте женские и мужские, для детей и взрослых. Компрессионный свободный крой шерт, являются неотъемлемой частью гардероба на лето и для занятия в зале.\n\nЛегкие sport шорты, идеальные как для фитнеса (fitness) и fighting, так и для повседневного домашнего использования под штаны, бриджи и тайсы (тайтсами) наши вещи обеспечат вам комфорт и свободу движений в любой ситуации.\n\nОдежда предназначена для различных видов спорта: баскетбол и беговые (бега, дорожка), футбола (футбольные) и плавания (плавательные), а также джиуджитсу, кикбоксинга, тайский, бокса (боксерские), смешанные единоборства, mma, мма, ufc, самбо, йоги, кроссфита, борьбы, гимнастики (гимнастические), волейбола (волейбольные), hardcore.\n\nЧерные и серые шотры спортивка можно чувствовать себя уверенно на тренировках и соревнованиях. Высокое качество материалов и надежные пошивы обеспечивают долговечность и износостойкость нашей продукции. Наши детские тренировочные шорта с модными деталями (разрезами, пояс резиночка резинка с завязками), которые позволят вам выделиться из толпы. Длинная спартивка с принтами ярких цветов можно в подарок парню для отдыха и спортзала, тренажера и сжигания жира. Пляжные (пляж) шортики в разных детских формах для школьника в школу, юноши, мальчика и девушек, девочек и женщин. Белые спортивки с принтом также вызывают особый интерес и пользуются популярностью. Летние бойцовские щорты хороший вариант для мужчин, кто хочет быть в тренде и комфортабельно провести вне дома. Товары с дизайном позволяют адаптироваться к любым климатическим условиям, свежесть и воздухопроницаемость в жаркие дни.", 
+                    sizes: ["S", "M", "L", "XL", "XXL"] 
+                },
+
+                { 
+                    id: 20, 
+                    name: "Nike hyperko 2", 
+                    price: 9000, 
+                    category: "Боксерки", 
+                    image: "https://rst-basket-cdn-07.geobasket.ru/vol9494/part949414/949414061/images/big/1.webp?picsUpdate=0", 
+                    desc: "(При подготовке к отправке каждая обувь обрабатывается ароматизатором для поддержания свежести)\n\nБоксерки Nike HyperKO 2 — профессиональный уровень комфорта и контроля.\n\nNike HyperKO 2 — это высокотехнологичные боксерские ботинки, разработанные для спортсменов, которым важны скорость, устойчивость и точность движений на ринге. Модель является обновлённой версией легендарной серии HyperKO и сочетает в себе инновационные материалы, лёгкость и надёжную фиксацию стопы.\n\nВерх ботинок выполнен из современного текстильного материала Flyknit, который плотно облегает ногу, обеспечивая отличную вентиляцию и комфорт даже во время интенсивных тренировок и поединков. Интегрированные волокна Flywire усиливают конструкцию и надёжно фиксируют стопу, снижая риск смещения и повышая устойчивость при резких манёврах.\n\nВысокий силуэт ботинок поддерживает голеностопный сустав, помогая сохранять баланс и контроль при активной работе ног. Лёгкая конструкция не утяжеляет движения, что особенно важно для боксёров, ценящих скорость и мобильность.\n\nПодошва выполнена из износостойкой резины и обеспечивает отличное сцепление с покрытием ринга. Она помогает уверенно выполнять повороты, шаги и уклоны, сохраняя стабильность и контроль над каждым движением. Внутренняя стелька из полиуретана добавляет амортизацию и комфорт при длительных тренировках.\n\nNike HyperKO 2 подходят как для тренировок, так и для соревнований, и рекомендуются спортсменам любительского и профессионального уровня. Это идеальный выбор для тех, кто ищет надёжную, лёгкую и функциональную боксерскую обувь от мирового бренда Nike.", 
+                    sizes: ["35", "36", "40", "43", "44", "45"] 
+                },
+
+                { 
+                    id: 21, 
+                    name: "Перчатки Крабы для ММА для единоборств Шингарды Manto", 
+                    price: 2000, 
+                    category: "Перчатки", 
+                    image: "https://rst-basket-cdn-11.geobasket.ru/vol8072/part807206/807206215/images/big/1.webp?picsUpdate=0", 
+                    desc: "Крабы Manto для смешанных единоборств — отличный выбор для любителей ММА. Они подойдут как опытным бойцам, так и тем, кто только начинает свой путь в этом увлекательном виде спорта. Эти мужские крабы — необходимый атрибут для тренировок и соревнований по различным боевым искусствам, таким как смешанные единоборства, рукопашный бой, самбо, кикбоксинг, бокс и панкратион. Перчатки для мма Manto из экокожи идеально подходят как для тренировок в тренажерном зале, так и для боевого самбо, панкратиона, таэквондо, киокусинкай, боев на ринге.\n\nПрофессиональные спортивные тренировочные перчатки Манто для смешанных боевых искусств с открытыми пальцами и утолщением на кулаке отлично подходят как для точечных ударов, так и для прихватов во время спарринга. Боевые перчатки для миксфайта оснащены конструкцией для обеспечения максимальной защищенности рук спортсмена во время рукопашного боя, так как наполнитель ударной поверхности имеет повышенную толщину и плотность. В перчатках без пальцев можно выступать на соревнованиях по боям без правил и ходить на любительские тренировки по MMA и любым другим видам смешанных единоборств. Такие перчатки из кожи крабы подойдут для начинающих, подростков и взрослых спортсменов.\n\nСпарринговые перчатки мма (крабы черепашки) Венум ММА UFC без пальцев для занятий смешанными единоборствами. Перчатки для мма одновременно обеспечивают отличную защиту и позволяют свободно бороться. Тренировочные перчатки RDX отлично подойдут для отработки ударов на лапах. Сплошная ударная поверхность не будет создавать помех при проведении болевых либо удушающих ударов. Под ударной зоной располагается специальное открытое разделение пальцев, которое позволяет удобно и безопасно тренироваться. Перчатки UFC для мужчин и женщин имеют анатомически выверенное положение кулака.\n\nВ наличии размеры мма перчаток для детей и взрослых.", 
+                    sizes: ["S"] 
+                },
+
+                { 
+                    id: 22, 
+                    name: "GREEN HILL IMMAF", 
+                    price: 1350, 
+                    category: "Перчатки", 
+                    image: "https://rst-basket-cdn-10.geobasket.ru/vol8422/part842226/842226834/images/big/1.webp?picsUpdate=0", 
+                    desc: "Перчатки для ММА, изготовленные из высококачественной синтетической кожи, одобренной Международной федерацией смешанных единоборств (IMMAF), являются отличным выбором как для соревновательных, так и для тренировочных целей. Эти перчатки предназначены для обеспечения оптимальной производительности и защиты бойцов ММА, а также соответствуют стандартам безопасности, установленным IMMAF.\n\nПерчатки изготовлены из прочного и высококачественного синтетического кожаного материала, который обеспечивает внешний вид натуральной кожи, а также более доступен по цене и прост в уходе. Как правило, они имеют конструкцию с открытыми пальцами для лучшего захвата и ловкости, а также мягкую область костяшек пальцев для дополнительной защиты.\n\nПерчатки для ММА, одобренные IMMAF, также проходят строгие испытания и сертификацию, чтобы гарантировать, что они соответствуют стандартам безопасности для использования на соревнованиях. Это включает в себя тестирование таких факторов, как толщина набивки, вес и размер, чтобы обеспечить согласованность и справедливость в соревновании.", 
+                    sizes: ["XS", "S", "M", "L", "XL"] 
+                },
+
+                { 
+                    id: 23, 
+                    name: "GREEN HILL", 
+                    price: 3300, 
+                    category: "Рашгарды ММА", 
+                    image: "https://rst-basket-cdn-07.geobasket.ru/vol2509/part250924/250924061/images/big/1.webp?picsUpdate=0", 
+                    desc: "Рашгард мужской 2 в 1 союз мма универсальная компрессионная форма для фитнеса поклонников единоборств, мма, бокса, хоккея, футбола, легкой и тяжелой атлетики, пауэрлифтинга, бега, фитнеса fitness, спортзала, спортивных тренировок, тренажеров, греппинга, кроссфита, бокса, самбо, дзюдо, бразильского джиу-джитсу, волейбола, а также других видов спорта (sport). \n\nКомплект защиты для летних тренировок включает: шорты, футболка с коротким руковом. Компрессионная одежда ценится за лаконичный крой, превосходную влагопроницаемость. Наш мужской спортивный костюм из инновационного ультрапрочного текстиля не уступает брендам: Adidas, Reebok, Puma, Adidas и Nike (найк, naik). Наши комплекты отличаются превосходным качеством, повышенной эластичностью, износостойкостью, прочностью, гигроскопичностью, устойчив к разрывам, средним уровнем компрессии и гиппоалергенностью. \n\nУниверсальная термо одежда для единоборств может похвастаться не только первоклассной функциональностью, но и стильным дизайном. Cпортивная экипировка рашгард станет идеальным подарком брату, мужу, молодому человеку, мужчине, коллеге, любимому, сыну, отцу, папе. Эта форма подойдет как для мужчин, так и для мальчиков, подростков и взрослых. Материал холодок используется специальный тянущийся, чтобы плотно облегать и обтягивать тело, а также оказывать лифт эффект для удобства движений. Рашгард мужской это стильный и удобный костюм для тренировок лучше чем спортивки. Фитнес костюм мужской убережет от царапин или ссадин при борьбе. Также ражгард мужской спортивный комплект за счет поддержания температуры тела несет ниже риск повреждения связок и суставов.", 
+                    sizes: ["XS", "S", "M", "L", "XL", "XXL", "XXXL"] 
+                },
+
+                { 
+                    id: 24, 
+                    name: "GREEN HILL", 
+                    price: 3300, 
+                    category: "Рашгарды ММА", 
+                    image: "https://rst-basket-cdn-13.geobasket.ru/vol2302/part230214/230214997/images/big/1.webp?picsUpdate=0", 
+                    desc: "Рашгард мужской 2 в 1 союз мма универсальная компрессионная форма для фитнеса поклонников единоборств, мма, бокса, хоккея, футбола, легкой и тяжелой атлетики, пауэрлифтинга, бега, фитнеса fitness, спортзала, спортивных тренировок, тренажеров, греппинга, кроссфита, бокса, самбо, дзюдо, бразильского джиу-джитсу, волейбола, а также других видов спорта (sport). \n\nКомплект защиты для летних тренировок включает: шорты, футболка с коротким руковом. Компрессионная одежда ценится за лаконичный крой, превосходную влагопроницаемость. Наш мужской спортивный костюм из инновационного ультрапрочного текстиля не уступает брендам: Adidas, Reebok, Puma, Adidas и Nike (найк, naik). Наши комплекты отличаются превосходным качеством, повышенной эластичностью, износостойкостью, прочностью, гигроскопичностью, устойчив к разрывам, средним уровнем компрессии и гиппоалергенностью. \n\nУниверсальная термо одежда для единоборств может похвастаться не только первоклассной функциональностью, но и стильным дизайном. Cпортивная экипировка рашгард станет идеальным подарком брату, мужу, молодому человеку, мужчине, коллеге, любимому, сыну, отцу, папе. Эта форма подойдет как для мужчин, так и для мальчиков, подростков и взрослых. Материал холодок используется специальный тянущийся, чтобы плотно облегать и обтягивать тело, а также оказывать лифт эффект для удобства движений. Рашгард мужской это стильный и удобный костюм для тренировок лучше чем спортивки. Фитнес костюм мужской убережет от царапин или ссадин при борьбе. Также ражгард мужской спортивный комплект за счет поддержания температуры тела несет ниже риск повреждения связок и суставов.", 
+                    sizes: ["XS", "S", "M", "L", "XL", "XXL", "XXXL"] 
+                }
+            ];
+
+            let cart = JSON.parse(safeStorage.getItem('vonta_cart')) || [];
+            let favorites = JSON.parse(safeStorage.getItem('vonta_favs')) || [];
+            let toastTimeout;
+
+            window.showToast = function(message) {
+                const toast = document.getElementById('toast');
+                const toastText = document.getElementById('toastText');
+                if(!toast || !toastText) return;
+
+                toastText.innerText = message;
+                toast.classList.add('show');
+                
+                clearTimeout(toastTimeout);
+                toastTimeout = setTimeout(() => {
+                    toast.classList.remove('show');
+                }, 2500); 
+            }
+
+            let currentSlide = 0;
+            const slides = document.querySelectorAll('.slide');
+            const dots = document.querySelectorAll('#dots button');
+            let slideInterval;
+            function goToSlide(index) {
+                slides.forEach((s, i) => s.classList.toggle('active', i === index));
+                dots.forEach((d, i) => d.classList.toggle('active', i === index));
+                currentSlide = index;
+                clearInterval(slideInterval);
+                slideInterval = setInterval(nextSlide, 5000);
+            }
+            function nextSlide() { goToSlide((currentSlide + 1) % slides.length); }
+            if(slides.length > 0) slideInterval = setInterval(nextSlide, 5000);
+
+            function renderCategories() {
+                const container = document.getElementById('categoryList');
+                container.innerHTML = categoriesList.map(cat => 
+                    `<button class="category-btn ${cat === currentCategory ? 'active' : ''}" onclick="setCategory('${cat}', this)">${cat}</button>`
+                ).join('');
+            }
+
+            window.setCategory = function(cat, btn) {
+                currentCategory = cat;
+                document.querySelectorAll('.category-btn').forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                document.getElementById('searchInput').value = '';
+                renderProducts();
+            }
+
+            function renderProducts(filterText = '') {
+                const productList = document.getElementById('productList');
+                productList.innerHTML = '';
+                
+                const filtered = products.filter(p => {
+                    const matchCategory = currentCategory === 'Все' || p.category === currentCategory;
+                    const matchSearch = p.name.toLowerCase().includes(filterText.toLowerCase());
+                    return matchCategory && matchSearch;
+                });
+
+                if (filtered.length === 0) {
+                    productList.innerHTML = '<div class="empty-state" style="grid-column: 1/-1;">В этой категории пока нет товаров</div>';
+                    return;
+                }
+
+                filtered.forEach(p => {
+                    const isFav = favorites.includes(p.id);
+                    const card = document.createElement('div');
+                    card.className = 'product-card';
+                    card.onclick = function() { openProductPage(p.id); };
+
+                    card.innerHTML = `
+                        <button class="fav-btn-card ${isFav ? 'active' : ''}">
+                            <svg viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>
+                        </button>
+                        <img src="${p.image}" alt="${p.name}" class="product-img">
+                        <div class="product-info">
+                            <h3 class="product-title">${p.name}</h3>
+                            <div class="product-price">${p.price} ₽</div>
+                            <button class="add-to-cart">В корзину</button>
+                        </div>
+                    `;
+
+                    card.querySelector('.fav-btn-card').onclick = function(e) {
+                        e.stopPropagation();
+                        toggleFav(p.id);
+                    };
+
+                    card.querySelector('.add-to-cart').onclick = function(e) {
+                        e.stopPropagation();
+                        addToCart(p.id, p.sizes[0], this);
+                    };
+
+                    productList.appendChild(card);
+                });
+            }
+            
+            window.filterProducts = function() {
+                const query = document.getElementById('searchInput').value;
+                if (query.length > 0 && currentCategory !== 'Все') {
+                    currentCategory = 'Все';
+                    document.querySelectorAll('.category-btn').forEach(b => {
+                        if(b.innerText === 'Все') b.classList.add('active');
+                        else b.classList.remove('active');
+                    });
+                }
+                renderProducts(query);
+            }
+
+            function openProductPage(id) {
+                const p = products.find(prod => prod.id === id);
+                if (!p) return;
+                
+                window.currentSelectedSize = p.sizes[0];
+
+                const content = document.getElementById('productModalContent');
+                content.innerHTML = `
+                    <img src="${p.image}" alt="${p.name}" class="product-modal-img">
+                    <div class="product-modal-info">
+                        <button class="close" style="position: absolute; top: 15px; right: 15px; z-index: 10; background: #000; border-radius: 50%; width: 30px; height: 30px; display: flex; align-items: center; justify-content: center;" onclick="closeModal('productModal')">&times;</button>
+                        <h2>${p.name}</h2>
+                        <div class="product-modal-price">${p.price} ₽</div>
+                        <div class="product-modal-desc">${p.desc}</div>
+                        
+                        <div class="size-selector">
+                            <span>Выберите размер:</span>
+                            <div class="sizes">
+                                ${p.sizes.map(s => `<button class="size-btn ${s === window.currentSelectedSize ? 'active' : ''}" onclick="selectSize(this, '${s}')">${s}</button>`).join('')}
+                            </div>
+                        </div>
+                        
+                        <div class="product-modal-actions">
+                            <button class="add-to-cart" onclick="addToCart(${p.id}, window.currentSelectedSize, this)">Добавить в корзину</button>
+                        </div>
+                    </div>
+                `;
+                openModal('productModal');
+            }
+
+            window.selectSize = function(btn, size) {
+                window.currentSelectedSize = size;
+                btn.parentElement.querySelectorAll('.size-btn').forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+            }
+
+            window.toggleFav = function(id) {
+                const index = favorites.indexOf(id);
+                if (index > -1) {
+                    favorites.splice(index, 1);
+                } else {
+                    favorites.push(id);
+                }
+                safeStorage.setItem('vonta_favs', JSON.stringify(favorites));
+                
+                renderProducts(document.getElementById('searchInput').value);
+                updateFavUI();
+            }
+
+            function updateFavUI() {
+                document.getElementById('favCount').innerText = favorites.length;
+                const favItems = document.getElementById('favItems');
+                if (favorites.length === 0) {
+                    favItems.innerHTML = '<div class="empty-state">В избранном пока пусто</div>';
+                } else {
+                    favItems.innerHTML = favorites.map(id => {
+                        const p = products.find(prod => prod.id === id);
+                        return `
+                            <div class="list-item">
+                                <div>
+                                    <strong>${p.name}</strong>
+                                    <div class="item-meta">${p.price} ₽</div>
+                                </div>
+                                <button onclick="toggleFav(${p.id})">Удалить</button>
+                            </div>
+                        `;
+                    }).join('');
+                }
+            }
+
+            window.addToCart = function(id, size, btnElement) {
+                const product = products.find(p => p.id === id);
+                const existing = cart.find(item => item.id === id && item.size === size);
+                
+                if (existing) {
+                    existing.quantity += 1;
+                } else {
+                    cart.push({ ...product, quantity: 1, size: size || 'Стандарт' });
+                }
+                
+                updateCart();
+                showToast(`${product.name} добавлен в корзину!`);
+
+                if (btnElement && btnElement.closest('#productModal')) {
+                    btnElement.textContent = 'Добавлено ✓';
+                    btnElement.style.background = '#22c55e';
+                    btnElement.style.color = '#0a0a0a';
+                    
+                    setTimeout(() => {
+                        closeModal('productModal');
+                        setTimeout(() => {
+                            btnElement.textContent = 'Добавить в корзину';
+                            btnElement.style.background = 'transparent';
+                            btnElement.style.color = '#22c55e';
+                        }, 300);
+                    }, 600);
+                }
+            }
+
+            function updateCart() {
+                safeStorage.setItem('vonta_cart', JSON.stringify(cart));
+                
+                document.getElementById('cartCount').innerText = cart.reduce((s, i) => s + i.quantity, 0);
+                
+                const cartItems = document.getElementById('cartItems');
+                if (cart.length === 0) {
+                    cartItems.innerHTML = '<div class="empty-state">Корзина пуста</div>';
+                } else {
+                    cartItems.innerHTML = cart.map((item, idx) => `
+                        <div class="list-item">
+                            <div>
+                                <strong>${item.name}</strong>
+                                <div class="item-meta">Размер: ${item.size} | ${item.quantity} шт. × ${item.price} ₽</div>
+                            </div>
+                            <button onclick="removeFromCart(${idx})">Удалить</button>
+                        </div>
+                    `).join('');
+                }
+                const total = cart.reduce((s, i) => s + i.price * i.quantity, 0);
+                document.getElementById('cartTotal').innerText = `Итого: ${total} ₽`;
+            }
+
+            window.removeFromCart = function(index) { 
+                cart.splice(index, 1); 
+                updateCart(); 
+            }
+
+            window.openModal = function(id) {
+                document.getElementById(id).style.display = 'flex';
+                if (id === 'cartModal') updateCart();
+                if (id === 'favModal') updateFavUI();
+            }
+
+            window.closeModal = function(id) {
+                document.getElementById(id).style.display = 'none';
+            }
+
+            window.closeModalOnBg = function(event, id) {
+                if (event.target.id === id) {
+                    closeModal(id);
+                }
+            }
+
+            document.addEventListener('keydown', function(event) {
+                if (event.key === 'Escape') {
+                    document.querySelectorAll('.modal').forEach(m => m.style.display = 'none');
+                }
+            });
+
+            window.checkoutTelegram = function() {
+                if (cart.length === 0) { alert('Корзина пуста!'); return; }
+                let msg = "Здравствуйте! Хочу заказать VONTA.STORE:\n";
+                cart.forEach(i => msg += `- ${i.name} (Размер: ${i.size}) — ${i.quantity} шт. × ${i.price} руб.\n`);
+                msg += `\nИтого: ${cart.reduce((s,i) => s + i.price * i.quantity, 0)} руб.`;
+                window.open(`https://t.me/yungVONTA?text=${encodeURIComponent(msg)}`, '_blank');
+            }
+
+            window.checkoutMax = function() {
+                if (cart.length === 0) { alert('Корзина пуста!'); return; }
+                let msg = "Здравствуйте! Хочу заказать VONTA.STORE:\n";
+                cart.forEach(i => msg += `- ${i.name} (Размер: ${i.size}) — ${i.quantity} шт. × ${i.price} руб.\n`);
+                msg += `\nИтого: ${cart.reduce((s,i) => s + i.price * i.quantity, 0)} руб.`;
+                window.open(`https://max.ru/79181491828?text=${encodeURIComponent(msg)}`, '_blank');
+            }
+
+            renderCategories();
+            renderProducts();
+            updateCart();
+            updateFavUI();
+
+        } catch (error) {
+            console.error("Критическая ошибка:", error);
+        }
+    </script>
+</body>
+</html>
